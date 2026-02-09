@@ -1,0 +1,111 @@
+{
+  "features": [
+    {
+      "title": "Course Management",
+      "description": "Create structured courses with videos, PDFs, quizzes & assignments—easy drag & drop course builder.",
+      "category": "main",
+      "icon": "FileText",
+      "order": 1
+    },
+    {
+      "title": "Live Classes",
+      "description": "Integrated live sessions with auto-recording and replay for students.",
+      "category": "main",
+      "icon": "Package",
+      "order": 2
+    },
+    {
+      "title": "Student Dashboard",
+      "description": "Personalized learning experience with progress tracking and recommended content.",
+      "category": "main",
+      "icon": "Users",
+      "order": 3
+    },
+    {
+      "title": "Progress & Reports",
+      "description": "Track attendance, scores, and performance with visual reports and analytics.",
+      "category": "workflow",
+      "icon": "BarChart2",
+      "order": 1
+    },
+    {
+      "title": "Certificates",
+      "description": "Auto-generate course completion certificates and digital badges.",
+      "category": "workflow",
+      "icon": "FileCheck",
+      "order": 2
+    },
+    {
+      "title": "Multi-User Roles",
+      "description": "Admin, Trainer, and Student roles with granular access controls.",
+      "category": "workflow",
+      "icon": "Users",
+      "order": 3
+    },
+    {
+      "title": "Payment Integration",
+      "description": "Sell courses online with built-in payment gateways and subscriptions.",
+      "category": "special",
+      "icon": "ShoppingCart",
+      "order": 1
+    },
+    {
+      "title": "Mobile Friendly",
+      "description": "Responsive and mobile-ready UI so learners can access content anytime, anywhere.",
+      "category": "special",
+      "icon": "Zap",
+      "order": 2
+    }
+  ],
+
+  "testimonials": [
+    {
+      "customer_name": "ABC Coaching",
+      "business_name": "ABC Coaching Center",
+      "rating": 5,
+      "image_url": "https://ui-avatars.com/api/?name=ABC&background=4F46E5&color=fff&size=200",
+      "address": "Mumbai",
+      "contact_no": ""
+    }
+  ],
+
+  "benefits": [
+    { "id": 1, "title": "Increase student engagement", "icon": "Users" },
+    { "id": 2, "title": "Save time with automation", "icon": "RefreshCw" },
+    { "id": 3, "title": "Generate online course revenue", "icon": "DollarSign" },
+    { "id": 4, "title": "Reach learners globally", "icon": "Globe" },
+    { "id": 5, "title": "Make data-driven training decisions", "icon": "BarChart2" }
+  ],
+
+  "who": [
+    "Coaching Classes & Academies",
+    "Schools & Colleges",
+    "Corporate Training & HR Teams",
+    "Skill Development Centers",
+    "Trainers, Consultants & Educators",
+    "Franchise & Multi-Branch Institutes"
+  ],
+
+  "faq": [
+    {
+      "question": "What is this LMS?",
+      "answer": "A secure, scalable, and easy-to-use Learning Management System to create, manage, and deliver online learning for institutes, corporates, and trainers."
+    },
+    {
+      "question": "Can I run live & recorded classes?",
+      "answer": "Yes, the platform supports live sessions with recording, assignments, quizzes, and playback for learners."
+    },
+    {
+      "question": "Is the platform secure and compliant?",
+      "answer": "Yes. We support role-based access control, encrypted data, and cloud-ready infrastructure to ensure security and compliance."
+    },
+    {
+      "question": "Can I try the LMS before buying?",
+      "answer": "Yes — Book a free demo to explore features and a tailored walkthrough for your needs."
+    }
+  ],
+
+  "videos": [
+    { "id": "dQw4w9WgXcQ", "title": "LMS Demo", "description": "Walkthrough of key LMS features." }
+  ]
+}

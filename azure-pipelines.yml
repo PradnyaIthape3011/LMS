@@ -1,0 +1,87 @@
+trigger:
+  branches:
+    include:
+      - main
+
+stages:
+- stage: Deploy
+  displayName: 🚀 Deploy LMS Marketing Website (main)
+
+  jobs:
+    - deployment: DeployToLinux
+      displayName: SSH Deploy with Rollback (as root)
+      environment: LMS-Approval   # ✅ Approval environment
+      pool:
+        vmImage: 'ubuntu-latest'
+
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+              - task: SSH@0
+                displayName: 🔐 SSH → ROOT → Git Pull → Fix Runtime → Build → Rollback
+                inputs:
+                  sshEndpoint: 'linux-web-server'
+                  runOptions: 'inline'
+                  inline: |
+                    set -e
+
+                    sudo -i << 'EOF'
+                    set -e
+
+                    APP_DIR="/var/www/html/LMS_Marketing"
+                    cd "$APP_DIR"
+
+                    echo "🧹 Cleaning working tree"
+                    git reset --hard HEAD >/dev/null 2>&1
+                    git clean -fd >/dev/null 2>&1
+
+                    echo "🧠 Saving current commit (rollback point)"
+                    PREV_COMMIT=$(git rev-parse HEAD)
+
+                    echo "🔄 Fetching & pulling MAIN branch"
+                    git fetch origin main >/dev/null 2>&1
+                    git checkout main >/dev/null 2>&1 || true
+                    git pull --ff-only origin main >/dev/null 2>&1
+
+                    echo "🛠️ Forcing Node.js runtime for API routes"
+                    add_runtime () {
+                      FILE="$1"
+                      if [ -f "$FILE" ] && ! grep -q 'runtime *= *"nodejs"' "$FILE"; then
+                        sed -i '1s/^/export const runtime = "nodejs";\n\n/' "$FILE"
+                      fi
+                    }
+
+                    add_runtime "lib/jwt.ts"
+                    add_runtime "app/api/auth/login/route.ts"
+                    add_runtime "app/api/admin/leads/route.ts"
+                    add_runtime "app/api/admin/subscribers/route.ts"
+                    add_runtime "app/api/leads/route.ts"
+                    add_runtime "app/api/subscribers/route.ts"
+
+                    echo "📦 Ensuring pnpm is installed"
+                    if ! command -v pnpm >/dev/null 2>&1; then
+                      npm install -g pnpm@8.15.6
+                    fi
+
+                    echo "📦 Forcing pnpm hoisted node linker (CRITICAL FIX)"
+                    pnpm config set node-linker=hoisted
+
+                    echo "📥 Installing all dependencies"
+                    NODE_ENV=development pnpm install --prod=false
+
+                    echo "🏗️ Building application"
+                    if ! pnpm run build; then
+                      echo "❌ BUILD FAILED — ROLLING BACK"
+                      git reset --hard "$PREV_COMMIT"
+                      git clean -fd
+                      NODE_ENV=development pnpm install --prod=false
+                      pm2 restart 3
+                      exit 1
+                    fi
+
+                    echo "♻️ Restarting PM2"
+                    pm2 restart 3
+
+                    echo "🚀 Deployment completed successfully"
+                    EOF
